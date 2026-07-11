@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         // Define the image name
-        IMAGE_NAME = "Goibibo-Selenium-Project-Demo"
+        IMAGE_NAME = "goibibo-selenium-project-demo"
     }
 
     stages {
