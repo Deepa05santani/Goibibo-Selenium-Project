@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.*;
 import com.simplilearn.Goibibo_Selenium_Project.utils.Constants;
 import com.simplilearn.Goibibo_Selenium_Project.utils.Log;
 
+
 public class BasePage {
 	
 	protected WebDriver driver;
@@ -36,7 +37,11 @@ public class BasePage {
 	public void typeText(WebElement element, String text) {
 		waitForVisibility(element);
 		Log.step("Type: '" + text + "' into "+ debugName(element));
-		element.clear();
+		try {
+			element.clear();
+		} catch (Exception e) {
+			Log.step("Could not clear element: " + e.getMessage());
+		}
 		element.sendKeys(text);
 	}
 	
@@ -77,7 +82,7 @@ public class BasePage {
 			click(element);
 		}catch(ElementClickInterceptedException e){
 			
-			((JavascriptExecutor) driver).executeScript("argument[0].click();", element);	
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);	
 		}
 	}
 	
